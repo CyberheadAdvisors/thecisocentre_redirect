@@ -9,6 +9,34 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     nav.classList.toggle('open', open);
   });
+  nav.addEventListener('click', function (e) {             // "Why firms call us" on the home page: close the phone menu and go there
+    if (e.target.closest('a') && nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+
+// The menu bar stays in view (site.css). It gets a line under it once the page has moved, and on a page whose sections carry
+// data-menu (the home page) the underline follows the section being read. A section without one keeps the last item.
+(function () {
+  var bar = document.querySelector('.site-header'), nav = document.getElementById('site-nav');
+  if (!bar || !nav) return;
+  var parts = [].slice.call(document.querySelectorAll('[data-menu]')).map(function (s) {
+    return { el: s, link: nav.querySelector('a[href$="' + s.getAttribute('data-menu') + '"]') };
+  }).filter(function (p) { return p.link; });
+  if (parts.length) nav.classList.add('follow');
+  var waiting = false;
+  function update() {
+    waiting = false;
+    bar.classList.toggle('moved', window.scrollY > 4);
+    if (!parts.length) return;
+    var line = bar.offsetHeight + window.innerHeight * 0.2, now = parts[0];
+    parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= line) now = p; });
+    if (window.scrollY > 4 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) now = parts[parts.length - 1];
+    parts.forEach(function (p) { p.link.classList.toggle('here', p.link === now.link); });
+  }
+  function soon() { if (!waiting) { waiting = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  update();
 })();
 
 // Staff who are signed in to the tools see an account icon in place of "Sign in". The tools leave a "ccstaff" cookie (no name
