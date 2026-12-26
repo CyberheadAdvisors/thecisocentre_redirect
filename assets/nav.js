@@ -40,10 +40,10 @@
 })();
 
 // Staff who are signed in to the tools see an account icon in place of "Sign in". The tools leave a "ccstaff" cookie (no name
-// in it, opens nothing) in browsers that have used them. Visitors never have it, so nothing is asked and nothing is sent.
+// in it, opens nothing) in browsers that have signed in to them. Other visitors never have it, so nothing is asked and nothing is sent.
 (function () {
   var link = document.querySelector('#site-nav a[href*="/.auth/login/"]');
-  if (!link || !/(^|; )ccstaff=1/.test(document.cookie)) return;
+  if (!link || !/(^|; )ccstaff=1(;|$)/.test(document.cookie)) return;
   var site = new URL(link.href).origin;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function to(text, href) { var a = el('a', '', text); a.href = site + href; a.rel = 'nofollow'; return a; }
