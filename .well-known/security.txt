@@ -1,0 +1,7 @@
+# Found a security problem on thecisocentre.co.uk? Please tell us here.
+# We don't pay for reports. Please read the policy first.
+Contact: mailto:security@thecisocentre.co.uk
+Expires: 2027-12-24T00:00:00Z
+Policy: https://thecisocentre.co.uk/security-policy/
+Preferred-Languages: en
+Canonical: https://thecisocentre.co.uk/.well-known/security.txt
