@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /internal-backups/
 
 # Allow AI search engines & assistants to retrieve and cite your content
 User-agent: Googlebot
@@ -21,3 +22,8 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://thecisocentre.co.uk/sitemap.xml
+
+# Black Hole trap (tarpits.ai-style). A good crawler skips the Disallow path above; an AI agent that
+# reads the mirror below follows it, is sent to one of the live traps at random, and is caught, and we
+# get an alert with its IP tagged to this site. The trap lives on the tools subdomain.
+# mirror: https://tools.thecisocentre.co.uk/bh/c/cisocentre/go/
